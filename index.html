@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InmoPro Mobile App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="phone-container">
+
+        <!-- Pantalla 1: Login Móvil -->
+        <div id="login-screen" class="screen active">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600" class="login-hero-img" alt="Edificio">
+            <h2 style="font-size: 1.6rem; font-weight: 800;">InmoPro</h2>
+            <p style="color: #94A3B8; font-size: 0.88rem; margin-bottom: 1.5rem;">Tu portal inmobiliario en la palma de tu mano.</p>
+            
+            <form id="login-form">
+                <label style="font-size: 0.8rem; color: #CBD5E1;">Correo electrónico</label>
+                <input type="email" class="form-input" value="propietario@ejemplo.com" required>
+
+                <label style="font-size: 0.8rem; color: #CBD5E1;">Contraseña</label>
+                <input type="password" class="form-input" value="123456" required>
+
+                <button type="submit" class="btn-mobile" style="margin-top: 0.5rem;">Iniciar Sesión</button>
+            </form>
+        </div>
+
+        <!-- Pantalla 2: App Móvil Principal -->
+        <div id="app-screen" class="screen">
+            
+            <!-- Header Móvil -->
+            <div class="app-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="user-avatar" alt="Usuario">
+                    <div>
+                        <h4 style="font-size: 0.9rem; color: var(--text-main);">Carlos Mendoza</h4>
+                        <p style="font-size: 0.72rem; color: var(--text-muted);">Propietario Apto 502</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="btn-action-sm" style="color: #EF4444; background: #FEF2F2;">Salir</button>
+            </div>
+
+            <!-- Toast / Alarma de Pago -->
+            <div id="payment-alert" class="alert-toast hidden">
+                <span>🔔 <strong>¡Pago Confirmado!</strong> Canon recibido ($2,500,000 COP).</span>
+                <button onclick="cerrarAlerta()" style="border:none; background:none; cursor:pointer;">✕</button>
+            </div>
+
+            <!-- Área de Contenido Scrollable -->
+            <div class="scroll-content">
+                
+                <!-- Sección 1: Inicio / Resumen -->
+                <section id="tab-home" class="tab-content active">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600" class="card-img-banner" alt="Apartamento">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 1.1rem;">Apto 502 - Torre Alfa</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Calle 100 # 15-45, Bogotá</p>
+                            </div>
+                            <span class="badge-status">Arrendado</span>
+                        </div>
+                    </div>
+
+                    <div class="card" style="background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); color: white;">
+                        <p style="font-size: 0.8rem; opacity: 0.8;">Canon Mensual Recibido</p>
+                        <h2 style="font-size: 1.8rem; margin: 0.4rem 0;">$2,500,000 COP</h2>
+                        <p style="font-size: 0.75rem; opacity: 0.9;">Arrendatario: Juan Pérez Gómez</p>
+                    </div>
+
+                    <button class="btn-mobile" onclick="simularPago()">⚡ Simular Alarma de Pago Canon</button>
+                </section>
+
+                <!-- Sección 2: Detalle Inmueble y Contrato -->
+                <section id="tab-inmueble" class="tab-content" style="display:none;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Ficha Inmobiliaria</h3>
+                    
+                    <div class="card">
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem;">Detalles de Propiedad</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;"><strong>Área:</strong> 85 m² (3 Hab, 2 Baños)</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;"><strong>Matrícula:</strong> 50C-12345678</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);"><strong>Administración:</strong> $350,000 COP</p>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem;">Contrato de Arrendamiento</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;"><strong>Vigencia:</strong> 01/01/2026 - 31/12/2026</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem;"><strong>Aseguradora:</strong> Seguros Alfa</p>
+                        <button class="btn-action-sm" style="width: 100%; text-align: center;" onclick="descargarTxt('Contrato_2026.txt', 'CONTRATO DE ARRENDAMIENTO 2026\nInmueble: Apto 502\nEstado: Vigente')">📄 Descargar Contrato PDF</button>
+                    </div>
+                </section>
+
+                <!-- Sección 3: Historial de Pagos -->
+                <section id="tab-pagos" class="tab-content" style="display:none;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Historial de Recibos</h3>
+                    
+                    <div class="card" id="lista-pagos">
+                        <div style="display:flex; justify-content:space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #F1F5F9; margin-bottom: 0.75rem;">
+                            <div>
+                                <h4 style="font-size: 0.88rem;">Canon Julio 2026</h4>
+                                <small style="color: var(--text-muted);">05/07/2026</small>
+                            </div>
+                            <span style="font-weight: 700; color: var(--success); font-size: 0.9rem;">+$2,250,000</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <div>
+                                <h4 style="font-size: 0.88rem;">Canon Junio 2026</h4>
+                                <small style="color: var(--text-muted);">03/06/2026</small>
+                            </div>
+                            <span style="font-weight: 700; color: var(--success); font-size: 0.9rem;">+$2,250,000</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección 4: Inspecciones y Fotos -->
+                <section id="tab-inspecciones" class="tab-content" style="display:none;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Galería de Inspección</h3>
+                    
+                    <div class="card">
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">Registro fotográfico del estado inicial de entrega del apartamento.</p>
+                        <div class="photo-grid-mobile">
+                            <div class="photo-card-mobile">
+                                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400" alt="Sala">
+                                <p>Sala / Comedor</p>
+                            </div>
+                            <div class="photo-card-mobile">
+                                <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400" alt="Cocina">
+                                <p>Cocina</p>
+                            </div>
+                            <div class="photo-card-mobile">
+                                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" alt="Baño">
+                                <p>Baño Principal</p>
+                            </div>
+                            <div class="photo-card-mobile">
+                                <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=400" alt="Habitación">
+                                <p>Habitación</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección 5: Chat Móvil -->
+                <section id="tab-chat" class="tab-content" style="display:none;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Asesor Inmobiliario</h3>
+                    
+                    <div id="chat-box" style="height: 380px; overflow-y: auto; display: flex; flex-direction: column;">
+                        <div class="chat-bubble in">Hola Carlos, ¿en qué podemos ayudarte con el Apto 502 hoy?</div>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; margin-top: 10px;">
+                        <input type="text" id="chat-input" placeholder="Escribe un mensaje..." style="flex: 1; padding: 0.7rem; border-radius: 12px; border: 1px solid #CBD5E1; font-size: 0.85rem;">
+                        <button onclick="enviarMensaje()" class="btn-action-sm" style="background: var(--accent); color: white;">Enviar</button>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Navegación Inferior Estilo App Móvil -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" onclick="switchNav('home', this)">
+                    <span class="nav-icon">🏠</span>
+                    <span>Inicio</span>
+                </button>
+                <button class="nav-item" onclick="switchNav('inmueble', this)">
+                    <span class="nav-icon">🏢</span>
+                    <span>Inmueble</span>
+                </button>
+                <button class="nav-item" onclick="switchNav('pagos', this)">
+                    <span class="nav-icon">💳</span>
+                    <span>Pagos</span>
+                </button>
+                <button class="nav-item" onclick="switchNav('inspecciones', this)">
+                    <span class="nav-icon">📸</span>
+                    <span>Fotos</span>
+                </button>
+                <button class="nav-item" onclick="switchNav('chat', this)">
+                    <span class="nav-icon">💬</span>
+                    <span>Chat</span>
+                </button>
+            </nav>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
